@@ -2,12 +2,15 @@
 
 :root { --ink: #1d1a2b; --muted: #766f80; --line: #e8e1e7; --paper: #f8f6f3; --panel: #fffdfb; --accent: #6f4fd4; --peach: #fae9df; --yellow: #f4c95d; --green: #3b8065; --red: #b95c57; }
 :root[data-theme="dark"] { --ink: #f6f1ed; --muted: #aaa1af; --line: #383241; --paper: #17151d; --panel: #211e29; --accent: #b59aff; --peach: #332631; --yellow: #d6ad55; --green: #79c5a0; --red: #f18f88; }
-* { box-sizing: border-box; }
-html { background: var(--paper); }
-body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; }
-a { color: inherit; text-decoration: none; }
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
+/* In a layer, so that Tailwind utilities such as text-[var(--panel)] on a link can override it. */
+@layer base {
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+}
 .topbar { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 92%, transparent); }
 .card { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 12px 35px rgba(40, 27, 49, .05); }
 .eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
